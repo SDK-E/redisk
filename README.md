@@ -29,10 +29,10 @@ redisk
 
 Point any Upstash REST client at it:
 
-| Variable             | Value                      |
-| -------------------- | -------------------------- |
-| `KV_REST_API_URL`    | `http://127.0.0.1:18000`   |
-| `KV_REST_API_TOKEN`  | `upstash`                  |
+| Variable            | Value                    |
+| ------------------- | ------------------------ |
+| `KV_REST_API_URL`   | `http://127.0.0.1:18000` |
+| `KV_REST_API_TOKEN` | `upstash`                |
 
 ```ts
 import { Redis } from "@upstash/redis";
@@ -71,11 +71,11 @@ That covers typical web-app usage (caching, counters, rate limiting). Need more?
 
 ## Configuration
 
-| Variable            | Default   | Purpose                          |
-| ------------------- | --------- | -------------------------------- |
-| `REDISK_PORT`       | `18000`   | Listen port (fallback: `REDIS_LOCAL_PORT`) |
-| `REDISK_TOKEN`      | `upstash` | Bearer token (fallback: `REDIS_LOCAL_TOKEN`) |
-| `REDISK_HOST`       | `127.0.0.1` | Bind interface                 |
+| Variable       | Default     | Purpose                                      |
+| -------------- | ----------- | -------------------------------------------- |
+| `REDISK_PORT`  | `18000`     | Listen port (fallback: `REDIS_LOCAL_PORT`)   |
+| `REDISK_TOKEN` | `upstash`   | Bearer token (fallback: `REDIS_LOCAL_TOKEN`) |
+| `REDISK_HOST`  | `127.0.0.1` | Bind interface                               |
 
 CLI flags override env: `--port`, `--token`, `--host`.
 
