@@ -1,0 +1,18 @@
+name: Feature request
+description: Suggest an improvement to redisk
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: command-or-feature
+    attributes:
+      label: Command or feature
+      description: Which Redis command (or protocol feature) is missing? Link the official docs for its exact semantics.
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use case
+      description: What does your app do with it locally?
+    validations:
+      required: true

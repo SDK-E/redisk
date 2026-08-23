@@ -1,0 +1,63 @@
+{
+  "name": "@sdk-e/redisk",
+  "version": "0.1.0",
+  "description": "Local development Upstash-REST-compatible Redis emulator: in-memory, zero dependencies, drop-in for @upstash/redis.",
+  "license": "MIT",
+  "author": "SDK-E <hicham@sdk.enterprises>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SDK-E/redisk.git"
+  },
+  "bugs": "https://github.com/SDK-E/redisk/issues",
+  "homepage": "https://github.com/SDK-E/redisk#readme",
+  "keywords": [
+    "redis",
+    "upstash",
+    "emulator",
+    "dev-tools",
+    "testing"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "redisk": "./dist/bin/redisk.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsx src/bin/redisk.ts",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "verify": "pnpm run format:check && pnpm run lint && pnpm run typecheck && pnpm run test:run && pnpm run build",
+    "prepublishOnly": "pnpm run build"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@upstash/redis": "^1.38.2",
+    "eslint": "^9.39.2",
+    "prettier": "^3.7.4",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.50.1",
+    "vitest": "^4.0.18"
+  },
+  "packageManager": "pnpm@11.22.0"
+}
